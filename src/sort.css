@@ -1,0 +1,218 @@
+:root {
+  background: #050609;
+  color: #f4f7fb;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  --muted: rgba(232, 240, 248, 0.68);
+  --panel: rgba(255, 255, 255, 0.06);
+  --stroke: rgba(255, 255, 255, 0.14);
+  --cyan: #7de3ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at 16% 10%, rgba(125, 227, 255, 0.14), transparent 28%),
+    radial-gradient(circle at 82% 8%, rgba(255, 139, 170, 0.12), transparent 26%),
+    #050609;
+  margin: 0;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  color: inherit;
+}
+
+.sort-page {
+  padding: 28px clamp(16px, 4vw, 54px) 54px;
+}
+
+.sort-header {
+  align-items: end;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin: 0 auto 24px;
+  max-width: 1440px;
+}
+
+.sort-header span {
+  color: var(--cyan);
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.sort-header h1 {
+  font-size: clamp(34px, 6vw, 82px);
+  line-height: 0.95;
+  margin: 0;
+}
+
+.sort-header p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 18px 0 0;
+  max-width: 620px;
+}
+
+.sort-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.sort-button {
+  align-items: center;
+  background:
+    linear-gradient(135deg, rgba(125, 227, 255, 0.24), rgba(255, 255, 255, 0.06)),
+    rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  min-height: 42px;
+  padding: 11px 15px;
+  text-decoration: none;
+}
+
+.sort-button.secondary {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sort-message {
+  background: rgba(125, 227, 255, 0.12);
+  border: 1px solid rgba(125, 227, 255, 0.24);
+  border-radius: 8px;
+  margin: 0 auto 18px;
+  max-width: 1440px;
+  padding: 12px 14px;
+}
+
+.sort-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+  margin: 0 auto;
+  max-width: 1440px;
+}
+
+.sort-card {
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  cursor: grab;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.sort-card.is-dragging {
+  opacity: 0.42;
+}
+
+.sort-card img {
+  aspect-ratio: 1 / 1.18;
+  display: block;
+  height: auto;
+  object-fit: contain;
+  padding: 8px;
+  width: 100%;
+}
+
+.sort-card-bar {
+  align-items: center;
+  background: rgba(5, 6, 9, 0.82);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  gap: 7px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 8px;
+}
+
+.sort-card-bar strong {
+  color: var(--cyan);
+  font-size: 12px;
+}
+
+.sort-card-bar span {
+  color: var(--muted);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sort-card-tools {
+  display: flex;
+  gap: 6px;
+  left: 8px;
+  position: absolute;
+  top: 8px;
+}
+
+.sort-card-tools button {
+  align-items: center;
+  background: rgba(5, 6, 9, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  width: 30px;
+}
+
+.sort-output {
+  margin: 28px auto 0;
+  max-width: 1440px;
+}
+
+.sort-output h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.sort-output p {
+  color: var(--muted);
+  margin: 8px 0 12px;
+}
+
+.sort-output textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  color: rgba(244, 247, 251, 0.86);
+  min-height: 220px;
+  padding: 14px;
+  resize: vertical;
+  width: 100%;
+}
+
+@media (max-width: 780px) {
+  .sort-header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .sort-actions {
+    justify-content: flex-start;
+  }
+}
